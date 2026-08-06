@@ -4,7 +4,6 @@ import { SystemsShowcase } from "@/components/sections/systems-showcase"
 import { TracingBeam } from "@/components/ui/tracing-beam"
 import { TextReveal } from "@/components/magicui/text-reveal"
 import { BlurFade } from "@/components/magicui/blur-fade"
-import { HeroHighlight, Highlight } from "@/components/ui/hero-highlight"
 import { Spotlight } from "@/components/ui/spotlight"
 import { FloatingNav } from "@/components/ui/floating-navbar"
 import { SparklesCore } from "@/components/ui/sparkles"
@@ -88,21 +87,10 @@ export default function Home() {
 
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 pb-20">
         <section id="projects">
-          <HeroHighlight containerClassName="rounded-3xl border border-black/10 px-10 py-16">
-            <div className="max-w-3xl space-y-6">
-              <h2 className="font-display text-3xl font-semibold text-black md:text-4xl">
-                Building systems with <Highlight>clarity</Highlight> and motion.
-              </h2>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-black/60">
-                From low-level compute to production-grade ML pipelines.
-              </p>
-            </div>
-          </HeroHighlight>
+          <BlurFade inView>
+            <BentoProjects />
+          </BlurFade>
         </section>
-
-        <BlurFade inView>
-          <BentoProjects />
-        </BlurFade>
 
         <BlurFade inView delay={0.12}>
           <div id="systems">
