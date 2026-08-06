@@ -57,8 +57,7 @@ export const FloatingNav = ({
             "relative flex items-center space-x-1 font-mono text-xs uppercase tracking-[0.2em] text-black/70 transition hover:text-black"
           )}
         >
-          <span className="block sm:hidden">{navItem.icon}</span>
-          <span className="hidden sm:block">{navItem.name}</span>
+          <span className="block">{navItem.name}</span>
         </a>
       ))}
     </motion.div>
