@@ -7,7 +7,6 @@ import { HeroHighlight, Highlight } from "@/components/ui/hero-highlight"
 import { Spotlight } from "@/components/ui/spotlight"
 import { FloatingNav } from "@/components/ui/floating-navbar"
 import { SparklesCore } from "@/components/ui/sparkles"
-import { MacbookScroll } from "../components/ui/macbook-scroll"
 import { Timeline } from "@/components/ui/timeline"
 import { FloatingDock } from "@/components/ui/floating-dock"
 import {
@@ -83,23 +82,6 @@ export default function Home() {
           />
         </div>
         <Spotlight className="-top-40 left-0" fill="black" />
-        <MacbookScroll
-          src="/me.jpg"
-          title={
-            <div className="space-y-6">
-              <p className="font-mono text-xs uppercase tracking-[0.4em] text-black/60">
-                Muhammad Waleed — ML Engineer
-              </p>
-              <h1 className="font-display text-4xl font-semibold text-black md:text-6xl">
-                Intelligent systems, real-world ML impact.
-              </h1>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-black/50">
-                Building intelligent systems from the metal up to the model.
-                Efficient ML solutions across SafePath, AutoLab, and VibeVox.
-              </p>
-            </div>
-          }
-        />
       </section>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 pb-20">
