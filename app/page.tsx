@@ -27,28 +27,50 @@ const navItems = [
 
 const timelineData = [
   {
-    title: "AutoLab Pipeline",
+    title: "Rabtah AI Pipeline",
     content: (
-      <div className="space-y-3" key="autolab">
+      <div className="space-y-3" key="rabta">
         <h4 className="font-display text-xl font-semibold text-black">
-          Data ingestion → LoRA fine-tuning → Diff-style output
+          Call audio → OpenAI Realtime → RAG retrieval → Natural voice reply
         </h4>
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
-          Automated lab report synthesis with tight feedback loops.
+          Conversational telephony Voice AI built on LiveKit and Twilio.
         </p>
+        <div className="flex flex-wrap gap-2">
+          {["OpenAI Realtime", "FastAPI", "LiveKit", "Twilio", "RAG"].map(
+            (tech) => (
+              <span
+                key={tech}
+                className="inline-block border-2 border-black bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-black"
+              >
+                {tech}
+              </span>
+            )
+          )}
+        </div>
       </div>
     ),
   },
   {
-    title: "SafePath Architecture",
+    title: "OpenClaw Security Auditor",
     content: (
-      <div className="space-y-3" key="safepath">
+      <div className="space-y-3" key="openclaw">
         <h4 className="font-display text-xl font-semibold text-black">
-          Feature store → XGBoost model → Route scoring
+          Config scan → Vulnerability detection → LLM remediation reports
         </h4>
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
-          Safety-first routing optimized for real-time constraints.
+          Open-source auditing for agentic workflows, adopted by 2.3k+ users.
         </p>
+        <div className="flex flex-wrap gap-2">
+          {["Python", "Shell", "jq", "LLM Integration"].map((tech) => (
+            <span
+              key={tech}
+              className="inline-block border-2 border-black bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-black"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
       </div>
     ),
   },
@@ -62,6 +84,16 @@ const timelineData = [
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
           Low-latency audio pipeline with continuous inference.
         </p>
+        <div className="flex flex-wrap gap-2">
+          {["Audio ML", "Real-time Inference", "Embeddings"].map((tech) => (
+            <span
+              key={tech}
+              className="inline-block border-2 border-black bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-black"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
       </div>
     ),
   },

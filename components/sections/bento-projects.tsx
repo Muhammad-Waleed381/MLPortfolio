@@ -4,19 +4,24 @@ import { WobbleCard } from "@/components/ui/wobble-card";
 
 const items = [
   {
-    title: "AutoLab",
-    description: "Mistral fine-tuning + LoRA/QLoRA for lab report automation.",
-    link: "#autolab",
+    title: "Rabtah AI",
+    description:
+      "Conversational telephony Voice AI agent with built-in RAG — OpenAI Realtime, FastAPI, LiveKit, Twilio.",
+    link: "https://rabtahai.com",
+    linkLabel: "rabtahai.com",
   },
   {
-    title: "SafePath",
-    description: "Urban safety routing with GNN → XGBoost pivot.",
-    link: "#safepath",
+    title: "OpenClaw Security Auditor",
+    description:
+      "Open-source security auditor for agentic workflows — shell-based audits + LLM remediation reports.",
+    link: "https://clawhub.ai/muhammad-waleed381/openclaw-security-auditor",
+    badge: "2.3k+ users",
   },
   {
     title: "VibeVox",
     description: "Real-time audio inference with chunky visualizers.",
-    link: "#vibevox",
+    link: "https://github.com/Muhammad-Waleed381/Vibe-Vox",
+    linkLabel: "View on GitHub",
   },
 ];
 
@@ -26,7 +31,12 @@ export function BentoProjects() {
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         {items.map((item, index) => (
           <BlurFade key={item.title} delay={index * 0.08} inView>
-            <a href={item.link} className="block h-full">
+            <a
+              href={item.link}
+              target={item.link.startsWith("http") ? "_blank" : undefined}
+              rel={item.link.startsWith("http") ? "noreferrer" : undefined}
+              className="block h-full"
+            >
               <WobbleCard containerClassName="h-full">
                 <div className="relative h-full space-y-4">
                   <div className="absolute inset-0">
@@ -45,6 +55,17 @@ export function BentoProjects() {
                     <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
                       {item.description}
                     </p>
+                    {item.badge && (
+                      <span className="inline-block border-2 border-black bg-black px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-white shadow-[4px_4px_0_rgba(0,0,0,0.25)]">
+                        {item.badge}
+                      </span>
+                    )}
+                    {item.linkLabel && (
+                      <span className="group/visit inline-flex items-center gap-2 border-2 border-black bg-white px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-black transition-colors group-hover:bg-black group-hover:text-white">
+                        {item.linkLabel}
+                        <span className="transition-transform group-hover/visit:translate-x-0.5">→</span>
+                      </span>
+                    )}
                   </div>
                 </div>
               </WobbleCard>
