@@ -22,8 +22,8 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Muhammad Waleed — ML Portfolio",
-  description: "Monochrome ML portfolio with parallax motion.",
+  title: "Muhammad Waleed — Full Stack AI Engineer",
+  description: "Monochrome AI engineering portfolio with parallax motion.",
   icons: {
     icon: "/favicon.ico",
   },

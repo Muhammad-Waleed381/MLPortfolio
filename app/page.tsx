@@ -134,7 +134,7 @@ export default function Home() {
                 Let&apos;s build the next intelligent system.
               </h2>
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-black/50">
-                Based in Pakistan · Open to ML systems work
+                Based in Pakistan · Open to AI systems work
               </p>
             </div>
             <div className="flex items-center justify-start md:justify-end">
