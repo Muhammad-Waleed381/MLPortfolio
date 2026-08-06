@@ -1,7 +1,6 @@
 import { BentoProjects } from "@/components/sections/bento-projects"
 import { Hero } from "@/components/sections/hero"
-import { TracingBeam } from "@/components/ui/tracing-beam"
-import { TextReveal } from "@/components/magicui/text-reveal"
+import { SkillTicker } from "@/components/sections/skill-ticker"
 import { BlurFade } from "@/components/magicui/blur-fade"
 import { Spotlight } from "@/components/ui/spotlight"
 import { FloatingNav } from "@/components/ui/floating-navbar"
@@ -122,13 +121,8 @@ export default function Home() {
           </BlurFade>
         </section>
 
-        <BlurFade inView delay={0.2}>
-          <section className="glass-card overflow-hidden">
-            <TextReveal>
-              Systems built with discipline, data, and intent. From architecture to
-              deployment, each model is engineered for real-world performance.
-            </TextReveal>
-          </section>
+        <BlurFade inView delay={0.12}>
+          <SkillTicker />
         </BlurFade>
 
         <BlurFade inView delay={0.3}>
