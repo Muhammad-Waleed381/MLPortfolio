@@ -1,6 +1,5 @@
 import { BentoProjects } from "@/components/sections/bento-projects"
 import { Hero } from "@/components/sections/hero"
-import { SystemsShowcase } from "@/components/sections/systems-showcase"
 import { TracingBeam } from "@/components/ui/tracing-beam"
 import { TextReveal } from "@/components/magicui/text-reveal"
 import { BlurFade } from "@/components/magicui/blur-fade"
@@ -20,7 +19,6 @@ import {
 
 const navItems = [
   { name: "Projects", link: "#projects" },
-  { name: "Systems", link: "#systems" },
   { name: "Cases", link: "#cases" },
   { name: "Contact", link: "#contact" },
 ];
@@ -123,12 +121,6 @@ export default function Home() {
             <BentoProjects />
           </BlurFade>
         </section>
-
-        <BlurFade inView delay={0.12}>
-          <div id="systems">
-            <SystemsShowcase />
-          </div>
-        </BlurFade>
 
         <BlurFade inView delay={0.2}>
           <section className="glass-card overflow-hidden">
