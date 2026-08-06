@@ -1,4 +1,5 @@
 import { BentoProjects } from "@/components/sections/bento-projects"
+import { Hero } from "@/components/sections/hero"
 import { SystemsShowcase } from "@/components/sections/systems-showcase"
 import { TracingBeam } from "@/components/ui/tracing-beam"
 import { TextReveal } from "@/components/magicui/text-reveal"
@@ -82,6 +83,7 @@ export default function Home() {
           />
         </div>
         <Spotlight className="-top-40 left-0" fill="black" />
+        <Hero />
       </section>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 pb-20">
