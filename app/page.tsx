@@ -22,6 +22,30 @@ const navItems = [
   { name: "Contact", link: "#contact" },
 ];
 
+const dockItems = [
+  { title: "GitHub", href: "https://github.com/Muhammad-Waleed381", icon: <IconBrandGithub /> },
+  {
+    title: "LinkedIn",
+    href: "https://www.linkedin.com/in/muhammad-waleed-a799581b5/",
+    icon: <IconBrandLinkedin />,
+  },
+  {
+    title: "Email",
+    href: "mailto:mwaleed.bscs23seecs@seecs.edu.pk",
+    icon: <IconMail />,
+  },
+  {
+    title: "Resume",
+    href: "/Resume.pdf",
+    icon: <IconFileText />,
+  },
+  {
+    title: "Location",
+    href: "#",
+    icon: <IconMapPin />,
+  },
+];
+
 const timelineData = [
   {
     title: "Rabtah AI Pipeline",
@@ -143,34 +167,28 @@ export default function Home() {
                 Based in Pakistan · Open to AI systems work
               </p>
             </div>
-            <div className="flex items-center justify-start md:justify-end">
-              <FloatingDock
-                items={[
-                  { title: "GitHub", href: "https://github.com/Muhammad-Waleed381", icon: <IconBrandGithub /> },
-                  {
-                    title: "LinkedIn",
-                    href: "https://www.linkedin.com/in/muhammad-waleed-a799581b5/",
-                    icon: <IconBrandLinkedin />,
-                  },
-                  {
-                    title: "Email",
-                    href: "mailto:mwaleed.bscs23seecs@seecs.edu.pk",
-                    icon: <IconMail />,
-                  },
-                  {
-                    title: "Resume",
-                    href: "/Resume.pdf",
-                    icon: <IconFileText className="text-neutral-500 dark:text-neutral-300" />,
-                  },
-                  {
-                    title: "Location",
-                    href: "#",
-                    icon: <IconMapPin className="text-neutral-500 dark:text-neutral-300" />,
-                  },
-                ]}
-                desktopClassName="bg-white border border-black/10 shadow-[0_18px_40px_rgba(0,0,0,0.12)]"
-                mobileClassName="bg-white"
-              />
+            <div className="flex items-start md:justify-end">
+              <div className="flex w-full flex-wrap gap-3 md:hidden">
+                {dockItems.map((item) => (
+                  <a
+                    key={item.title}
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                    className="flex items-center gap-2 border-2 border-black bg-white px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition-colors hover:bg-black hover:text-white"
+                  >
+                    {item.icon}
+                    {item.title}
+                  </a>
+                ))}
+              </div>
+              <div className="hidden md:block">
+                <FloatingDock
+                  items={dockItems}
+                  desktopClassName="bg-white border border-black/10 shadow-[0_18px_40px_rgba(0,0,0,0.12)]"
+                  mobileClassName="bg-white"
+                />
+              </div>
             </div>
           </div>
         </div>
