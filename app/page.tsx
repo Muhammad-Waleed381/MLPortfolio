@@ -80,7 +80,7 @@ const timelineData = [
           Config scan → Vulnerability detection → LLM remediation reports
         </h4>
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
-          Open-source auditing for agentic workflows, adopted by 2.3k+ users.
+          Open-source auditing for agentic workflows, adopted by 3k+ users.
         </p>
         <div className="flex flex-wrap gap-2">
           {["Python", "Shell", "jq", "LLM Integration"].map((tech) => (

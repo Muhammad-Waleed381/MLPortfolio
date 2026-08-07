@@ -15,7 +15,7 @@ const items = [
     description:
       "Open-source security auditor for agentic workflows — shell-based audits + LLM remediation reports.",
     link: "https://clawhub.ai/muhammad-waleed381/openclaw-security-auditor",
-    badge: "2.3k+ users",
+    badge: "3k+ users",
   },
   {
     title: "VibeVox",
