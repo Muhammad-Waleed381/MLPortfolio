@@ -47,7 +47,7 @@ const dockItems = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-black">
+    <main className="min-h-screen bg-paper text-ink">
       <FloatingNav navItems={navItems} />
       <section className="relative overflow-hidden pb-40 md:pb-56">
         <div className="absolute inset-0">
@@ -81,7 +81,7 @@ export default function Home() {
         </BlurFade>
       </div>
 
-      <footer id="contact" className="border-t border-black/10 bg-white">
+      <footer id="contact" className="border-t border-line bg-paper">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
             <div className="space-y-4">
@@ -110,7 +110,7 @@ export default function Home() {
               <div className="hidden md:block">
                 <FloatingDock
                   items={dockItems}
-                  desktopClassName="bg-white border border-black/10 shadow-[0_18px_40px_rgba(0,0,0,0.12)]"
+                  desktopClassName="bg-paper border border-line shadow-[0_18px_40px_rgba(0,0,0,0.12)]"
                   mobileClassName="bg-white"
                 />
               </div>

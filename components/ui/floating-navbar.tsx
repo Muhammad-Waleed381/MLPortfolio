@@ -6,6 +6,7 @@ import {
   useMotionValueEvent,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export const FloatingNav = ({
   navItems,
@@ -44,7 +45,7 @@ export const FloatingNav = ({
         ease: [0.16, 1, 0.3, 1],
       }}
       className={cn(
-        "fixed inset-x-0 top-4 z-[5000] mx-auto flex max-w-fit items-center justify-center space-x-4 rounded-full border border-black/20 bg-white/95 px-4 py-2 shadow-[0_12px_30px_rgba(0,0,0,0.12)] backdrop-blur sm:top-6 sm:space-x-6 sm:px-8",
+        "fixed inset-x-0 top-4 z-[5000] mx-auto flex max-w-fit items-center justify-center space-x-4 rounded-full border border-line bg-paper/95 px-4 py-2 shadow-[0_12px_30px_rgba(0,0,0,0.12)] backdrop-blur sm:top-6 sm:space-x-6 sm:px-8",
         isExpanded && "px-10 py-3 shadow-[0_28px_60px_rgba(0,0,0,0.2)] sm:px-14 sm:py-4",
         className
       )}
@@ -54,12 +55,13 @@ export const FloatingNav = ({
           key={`link=${idx}`}
           href={navItem.link}
           className={cn(
-            "relative flex items-center space-x-1 font-mono text-xs uppercase tracking-[0.2em] text-black/70 transition hover:text-black"
+            "relative flex items-center space-x-1 font-mono text-xs uppercase tracking-[0.2em] text-soft transition hover:text-ink"
           )}
         >
           <span className="block">{navItem.name}</span>
         </a>
       ))}
+      <ThemeToggle />
     </motion.div>
   );
 };
