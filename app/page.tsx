@@ -85,10 +85,10 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-16">
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
             <div className="space-y-4">
-              <h2 className="font-display text-3xl font-semibold text-black">
+              <h2 className="font-display text-3xl font-semibold text-ink">
                 Let&apos;s build the next intelligent system.
               </h2>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-black/50">
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-soft">
                 Based in Pakistan · Open to AI systems work
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function Home() {
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="flex items-center gap-2 border-2 border-black bg-white px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-black transition-colors hover:bg-black hover:text-white"
+                    className="flex items-center gap-2 border-2 border-ink bg-paper px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-paper"
                   >
                     {item.icon}
                     {item.title}
@@ -111,7 +111,7 @@ export default function Home() {
                 <FloatingDock
                   items={dockItems}
                   desktopClassName="bg-paper border border-line shadow-[0_18px_40px_rgba(0,0,0,0.12)]"
-                  mobileClassName="bg-white"
+                  mobileClassName="bg-paper"
                 />
               </div>
             </div>
