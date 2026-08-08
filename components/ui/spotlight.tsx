@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
 type SpotlightProps = {
@@ -7,6 +10,8 @@ type SpotlightProps = {
 };
 
 export const Spotlight = ({ className, fill }: SpotlightProps) => {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   return (
     <svg
       className={cn(
@@ -24,7 +29,7 @@ export const Spotlight = ({ className, fill }: SpotlightProps) => {
           rx="1924.71"
           ry="273.501"
           transform="matrix(-0.822377 -0.568943 -0.568943 0.822377 3631.88 2291.09)"
-          fill={fill || "black"}
+          fill={fill || (isDark ? "#ffffff" : "#000000")}
           fillOpacity="0.06"
         ></ellipse>
       </g>
@@ -47,7 +52,7 @@ export const Spotlight = ({ className, fill }: SpotlightProps) => {
           ></feBlend>
           <feGaussianBlur
             stdDeviation="151"
-            result="effect1_foregroundBlur_1065_8"
+            result="effect1_foregroundBlur_1068_5"
           ></feGaussianBlur>
         </filter>
       </defs>

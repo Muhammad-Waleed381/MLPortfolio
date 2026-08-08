@@ -53,13 +53,11 @@ export default function Home() {
         <div className="absolute inset-0">
           <SparklesCore
             className="h-full w-full"
-            background="#ffffff"
-            particleColor="#000000"
             particleDensity={70}
             speed={2}
           />
         </div>
-        <Spotlight className="-top-40 left-0" fill="black" />
+        <Spotlight className="-top-40 left-0" />
         <Hero />
       </section>
 

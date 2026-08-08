@@ -99,7 +99,7 @@ export const Highlight = ({
         display: "inline",
       }}
       className={cn(
-        "relative inline-block rounded-lg bg-black px-1 pb-1 text-white",
+        "relative inline-block rounded-lg bg-ink px-1 pb-1 text-paper",
         className,
       )}
     >

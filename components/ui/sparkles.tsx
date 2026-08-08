@@ -5,6 +5,7 @@ import Particles, { initParticlesEngine } from "@tsparticles/react";
 import type { Container, SingleOrMultiple } from "@tsparticles/engine";
 import { loadSlim } from "@tsparticles/slim";
 import { cn } from "@/lib/utils";
+import { useTheme } from "next-themes";
 import { motion, useAnimation } from "motion/react";
 
 type ParticlesProps = {
@@ -29,6 +30,8 @@ export const SparklesCore = (props: ParticlesProps) => {
     particleColor,
     particleDensity,
   } = props;
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const [init, setInit] = useState(false);
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -61,7 +64,7 @@ export const SparklesCore = (props: ParticlesProps) => {
           options={{
             background: {
               color: {
-                value: background || "#ffffff",
+                value: background || (isDark ? "#0a0a0a" : "#ffffff"),
               },
             },
             fullScreen: {
@@ -122,7 +125,7 @@ export const SparklesCore = (props: ParticlesProps) => {
                 },
               },
               color: {
-                value: particleColor || "#000000",
+                value: particleColor || (isDark ? "#f5f5f0" : "#000000"),
                 animation: {
                   h: {
                     count: 0,
