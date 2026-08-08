@@ -4,8 +4,9 @@ const stats = [
 ];
 
 const quote = {
-  text: "Waleed contributed to the frontend and backend of our flagship AI products — including AI-powered calling and automation solutions. He consistently demonstrated technical competence, ownership of his work, and the ability to deliver quality results within deadlines.",
+  text: "Waleed contributed to the frontend and backend of our flagship AI products — including AI-powered calling and automation. He demonstrated technical competence, ownership, and delivered quality results within deadlines.",
   attribution: "Soban Farooq, CEO — Ashtech Digital Solutions",
+  avatar: "/soban-farooq.jpg",
 };
 
 export function Proof() {
@@ -36,8 +37,15 @@ export function Proof() {
           <blockquote className="font-display text-2xl italic leading-snug text-black">
             &ldquo;{quote.text}&rdquo;
           </blockquote>
-          <figcaption className="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-black/60">
-            — {quote.attribution}
+          <figcaption className="mt-6 flex items-center justify-center gap-3">
+            <img
+              src={quote.avatar}
+              alt="Soban Farooq"
+              className="h-12 w-12 border-2 border-black object-cover"
+            />
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-black/60">
+              — {quote.attribution}
+            </span>
           </figcaption>
         </figure>
       </div>
