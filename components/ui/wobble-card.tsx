@@ -37,7 +37,7 @@ export const WobbleCard = ({
         transition: "transform 0.1s ease-out",
       }}
       className={cn(
-        "mx-auto w-full relative rounded-3xl overflow-hidden border border-black/10 bg-white",
+        "mx-auto w-full relative rounded-3xl overflow-hidden border border-line bg-paper",
         containerClassName
       )}
     >

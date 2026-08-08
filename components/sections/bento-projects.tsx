@@ -43,7 +43,6 @@ export function BentoProjects() {
                     <SparklesCore
                       className="h-full w-full"
                       background="transparent"
-                      particleColor="#000000"
                       particleDensity={60}
                       speed={1.6}
                     />
