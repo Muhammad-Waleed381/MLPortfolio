@@ -21,6 +21,10 @@ const config: Config = {
 					white: "#f7f7f2",
 					gray: "#bfbfbf"
 				},
+				ink: "var(--ink)",
+				paper: "var(--paper)",
+				line: "var(--line)",
+				soft: "var(--soft)",
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
   			card: {
