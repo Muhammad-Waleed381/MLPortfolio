@@ -5,7 +5,7 @@ import { BlurFade } from "@/components/magicui/blur-fade"
 import { Spotlight } from "@/components/ui/spotlight"
 import { FloatingNav } from "@/components/ui/floating-navbar"
 import { SparklesCore } from "@/components/ui/sparkles"
-import { Timeline } from "@/components/ui/timeline"
+import { Proof } from "@/components/sections/proof"
 import { FloatingDock } from "@/components/ui/floating-dock"
 import {
   IconBrandGithub,
@@ -18,7 +18,6 @@ import {
 
 const navItems = [
   { name: "Projects", link: "#projects" },
-  { name: "Cases", link: "#cases" },
   { name: "Contact", link: "#contact" },
 ];
 
@@ -43,80 +42,6 @@ const dockItems = [
     title: "Location",
     href: "#",
     icon: <IconMapPin />,
-  },
-];
-
-const timelineData = [
-  {
-    title: "Rabtah AI Pipeline",
-    content: (
-      <div className="space-y-3" key="rabta">
-        <h4 className="font-display text-xl font-semibold text-black">
-          Call audio → OpenAI Realtime → RAG retrieval → Natural voice reply
-        </h4>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
-          Conversational telephony Voice AI built on LiveKit and Twilio.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {["OpenAI Realtime", "FastAPI", "LiveKit", "Twilio", "RAG"].map(
-            (tech) => (
-              <span
-                key={tech}
-                className="inline-block border-2 border-black bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-black"
-              >
-                {tech}
-              </span>
-            )
-          )}
-        </div>
-      </div>
-    ),
-  },
-  {
-    title: "OpenClaw Security Auditor",
-    content: (
-      <div className="space-y-3" key="openclaw">
-        <h4 className="font-display text-xl font-semibold text-black">
-          Config scan → Vulnerability detection → LLM remediation reports
-        </h4>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
-          Open-source auditing for agentic workflows, adopted by 3k+ users.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {["Python", "Shell", "jq", "LLM Integration"].map((tech) => (
-            <span
-              key={tech}
-              className="inline-block border-2 border-black bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-black"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-    ),
-  },
-  {
-    title: "VibeVox Streaming",
-    content: (
-      <div className="space-y-3" key="vibevox">
-        <h4 className="font-display text-xl font-semibold text-black">
-          Audio capture → Embeddings → Real-time inference
-        </h4>
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
-          Low-latency audio pipeline with continuous inference.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {["Audio ML", "Real-time Inference", "Embeddings"].map((tech) => (
-            <span
-              key={tech}
-              className="inline-block border-2 border-black bg-white px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-black"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-    ),
   },
 ];
 
@@ -150,8 +75,8 @@ export default function Home() {
         </BlurFade>
 
         <BlurFade inView delay={0.3}>
-          <section id="cases" className="pb-20">
-            <Timeline data={timelineData} />
+          <section className="pb-20">
+            <Proof />
           </section>
         </BlurFade>
       </div>
