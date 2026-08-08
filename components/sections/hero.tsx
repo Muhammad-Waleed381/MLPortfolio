@@ -33,14 +33,14 @@ export function Hero() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col items-center gap-16 px-6 pt-16 md:pt-24 lg:flex-row lg:items-center lg:gap-12">
         <BlurFade inView className="flex-1 space-y-8">
-          <p className="font-mono text-xs uppercase tracking-[0.4em] text-black/60">
+          <p className="font-mono text-xs uppercase tracking-[0.4em] text-soft">
             Muhammad Waleed
           </p>
-          <h1 className="font-display text-4xl font-semibold leading-[1.05] text-black sm:text-5xl md:text-7xl">
+          <h1 className="font-display text-4xl font-semibold leading-[1.05] text-ink sm:text-5xl md:text-7xl">
             Full Stack{" "}
             <Highlight>AI Engineer</Highlight>
           </h1>
-          <p className="max-w-md font-mono text-xs uppercase tracking-[0.3em] text-black/50">
+          <p className="max-w-md font-mono text-xs uppercase tracking-[0.3em] text-soft">
             Building intelligent systems from the metal up to the model.
           </p>
           <div className="flex flex-wrap items-center gap-4">
@@ -60,7 +60,7 @@ export function Hero() {
                 href={social.href}
                 target={social.href.startsWith("http") ? "_blank" : undefined}
                 rel={social.href.startsWith("http") ? "noreferrer" : undefined}
-                className="group flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-black/60 transition-colors hover:text-black"
+                className="group flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-soft transition-colors hover:text-ink"
               >
                 {social.icon}
                 {social.label}
@@ -76,17 +76,17 @@ export function Hero() {
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
             className="relative mx-auto max-w-sm"
           >
-            <div className="border-2 border-black bg-white p-3 shadow-[10px_10px_0_#000]">
+            <div className="border-2 border-ink bg-paper p-3 shadow-[10px_10px_0_#000] dark:shadow-[10px_10px_0_rgba(255,255,255,0.15)]">
               <img
                 src="/me.jpg"
                 alt="Muhammad Waleed"
-                className="h-auto w-full border border-black/10 object-cover"
+                className="h-auto w-full border border-line object-cover"
               />
-              <p className="pt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-black/50">
+              <p className="pt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-soft">
                 Muhammad Waleed — Islamabad, PK
               </p>
             </div>
-            <div className="absolute -bottom-6 -left-6 -rotate-6 border-2 border-black bg-black px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-white shadow-[6px_6px_0_#000]">
+            <div className="absolute -bottom-6 -left-6 -rotate-6 border-2 border-ink bg-ink px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-paper shadow-[6px_6px_0_#000] dark:shadow-[6px_6px_0_rgba(255,255,255,0.15)]">
               Open to AI work
             </div>
           </motion.div>

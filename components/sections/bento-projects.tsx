@@ -49,19 +49,19 @@ export function BentoProjects() {
                     />
                   </div>
                   <div className="relative z-10 space-y-4">
-                    <h3 className="font-display text-2xl font-semibold text-black">
+                    <h3 className="font-display text-2xl font-semibold text-ink">
                       {item.title}
                     </h3>
-                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/60">
+                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-soft">
                       {item.description}
                     </p>
                     {item.badge && (
-                      <span className="inline-block border-2 border-black bg-black px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-white shadow-[4px_4px_0_rgba(0,0,0,0.25)]">
+                      <span className="inline-block border-2 border-ink bg-ink px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-paper shadow-[4px_4px_0_rgba(0,0,0,0.25)] dark:shadow-[4px_4px_0_rgba(255,255,255,0.15)]">
                         {item.badge}
                       </span>
                     )}
                     {item.linkLabel && (
-                      <span className="group/visit inline-flex items-center gap-2 border-2 border-black bg-white px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-black transition-colors group-hover:bg-black group-hover:text-white">
+                      <span className="group/visit inline-flex items-center gap-2 border-2 border-ink bg-paper px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink transition-colors group-hover:bg-ink group-hover:text-paper">
                         {item.linkLabel}
                         <span className="transition-transform group-hover/visit:translate-x-0.5">→</span>
                       </span>

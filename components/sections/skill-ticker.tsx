@@ -22,10 +22,10 @@ function Row({ ariaHidden }: { ariaHidden: boolean }) {
       {skills.map((skill) => (
         <span
           key={skill}
-          className="mx-3 flex items-center gap-3 whitespace-nowrap border-2 border-black px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-black"
+          className="mx-3 flex items-center gap-3 whitespace-nowrap border-2 border-ink px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-ink"
         >
           {skill}
-          <span className="text-black/40">·</span>
+          <span className="text-soft">·</span>
         </span>
       ))}
     </div>
@@ -34,7 +34,7 @@ function Row({ ariaHidden }: { ariaHidden: boolean }) {
 
 export function SkillTicker() {
   return (
-    <section className="border-2 border-black bg-white shadow-[8px_8px_0_rgba(0,0,0,0.15)]">
+    <section className="border-2 border-ink bg-paper shadow-[8px_8px_0_rgba(0,0,0,0.15)] dark:shadow-[8px_8px_0_rgba(255,255,255,0.15)]">
       <div className="group overflow-hidden py-4">
         <div className="animate-marquee flex group-hover:[animation-play-state:paused]">
           <Row ariaHidden={false} />
