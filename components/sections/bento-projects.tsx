@@ -18,9 +18,10 @@ const items = [
     badge: "3k+ users",
   },
   {
-    title: "VibeVox",
-    description: "Real-time audio inference with chunky visualizers.",
-    link: "https://github.com/Muhammad-Waleed381/Vibe-Vox",
+    title: "OpenDictate",
+    description:
+      "100% local AI speech-to-text dictation — offline, private, zero cloud.",
+    link: "https://github.com/Muhammad-Waleed381/OpenDictate",
     linkLabel: "View on GitHub",
   },
 ];
