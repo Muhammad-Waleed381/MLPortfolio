@@ -1,47 +1,39 @@
-import type { Metadata } from "next";
-import { ThemeProvider } from "next-themes";
-import { Fraunces, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next"
+import { ReactLenis } from "lenis/react"
+import { ThemeProvider } from "next-themes"
+import { Geist, Geist_Mono } from "next/font/google"
 
-import "./globals.css";
+import "lenis/dist/lenis.css"
+import "./globals.css"
 
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "600", "700", "800"],
-});
-
-const body = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["400", "500", "600"],
-});
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" })
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "Muhammad Waleed — Full Stack AI Engineer",
-  description: "Monochrome AI engineering portfolio with parallax motion.",
-  icons: {
-    icon: "/favicon.ico",
-  },
-};
+  title: "Muhammad Waleed",
+  description: "Product engineer at 8x. I build AI products and own the calls that shape them.",
+  icons: { icon: "/favicon.ico" },
+}
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0d0d" },
+  ],
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${display.variable} ${body.variable} ${mono.variable} font-body antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <body className={`${sans.variable} ${mono.variable} font-sans antialiased`}>
+        <ReactLenis root options={{ lerp: 0.09, anchors: { offset: -64 } }} />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>
       </body>
     </html>
-  );
+  )
 }

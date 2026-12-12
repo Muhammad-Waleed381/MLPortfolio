@@ -1,121 +1,154 @@
-import { BentoProjects } from "@/components/sections/bento-projects"
-import { Hero } from "@/components/sections/hero"
-import { SkillTicker } from "@/components/sections/skill-ticker"
-import { BlurFade } from "@/components/magicui/blur-fade"
-import { Spotlight } from "@/components/ui/spotlight"
-import { FloatingNav } from "@/components/ui/floating-navbar"
-import { SparklesCore } from "@/components/ui/sparkles"
-import { Proof } from "@/components/sections/proof"
-import { FloatingDock } from "@/components/ui/floating-dock"
-import {
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconMail,
-  IconMapPin,
-  IconFileText,
-} from "@tabler/icons-react"
+import { IconBrandGithub, IconBrandLinkedin, IconFileText, IconMail } from "@tabler/icons-react"
+import type { ReactNode } from "react"
 
+import { AsciiBackground } from "@/components/ascii-background"
+import { Contributions } from "@/components/contributions"
+import { SideNav } from "@/components/side-nav"
+import { experience, intro, profile, projects, quote, story } from "@/lib/content"
 
-const navItems = [
-  { name: "Projects", link: "#projects" },
-  { name: "Contact", link: "#contact" },
-];
+const socials = [
+  { label: "GitHub", href: profile.github, icon: IconBrandGithub },
+  { label: "LinkedIn", href: profile.linkedin, icon: IconBrandLinkedin },
+  { label: "Email", href: `mailto:${profile.email}`, icon: IconMail },
+  { label: "Resume", href: profile.resume, icon: IconFileText },
+]
 
-const dockItems = [
-  { title: "GitHub", href: "https://github.com/Muhammad-Waleed381", icon: <IconBrandGithub /> },
-  {
-    title: "LinkedIn",
-    href: "https://www.linkedin.com/in/muhammad-waleed-a799581b5/",
-    icon: <IconBrandLinkedin />,
-  },
-  {
-    title: "Email",
-    href: "mailto:mwaleed.bscs23seecs@seecs.edu.pk",
-    icon: <IconMail />,
-  },
-  {
-    title: "Resume",
-    href: "/Resume.pdf",
-    icon: <IconFileText />,
-  },
-  {
-    title: "Location",
-    href: "#",
-    icon: <IconMapPin />,
-  },
-];
+function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="reveal scroll-mt-16">
+      <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.08em] text-soft">{title}</h2>
+      {children}
+    </section>
+  )
+}
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-paper text-ink">
-      <FloatingNav navItems={navItems} />
-      <section className="relative overflow-hidden pb-40 md:pb-56">
-        <div className="absolute inset-0">
-          <SparklesCore
-            className="h-full w-full"
-            particleDensity={70}
-            speed={2}
-          />
-        </div>
-        <Spotlight className="-top-40 left-0" />
-        <Hero />
-      </section>
-
-      <div className="mx-auto flex max-w-6xl flex-col gap-16 px-6 pb-20">
-        <section id="projects">
-          <BlurFade inView>
-            <BentoProjects />
-          </BlurFade>
-        </section>
-
-        <BlurFade inView delay={0.12}>
-          <SkillTicker />
-        </BlurFade>
-
-        <BlurFade inView delay={0.3}>
-          <section className="pb-20">
-            <Proof />
-          </section>
-        </BlurFade>
-      </div>
-
-      <footer id="contact" className="border-t border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
-            <div className="space-y-4">
-              <h2 className="font-display text-3xl font-semibold text-ink">
-                Let&apos;s build the next intelligent system.
-              </h2>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-soft">
-                Based in Pakistan · Open to AI systems work
-              </p>
+    <>
+      <AsciiBackground />
+      <SideNav />
+      <main id="top" className="lg:pl-40">
+        <div
+          data-clear
+          className="mx-auto flex max-w-[576px] flex-col gap-14 px-5 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-8 sm:gap-16 sm:px-0 sm:pt-12 lg:pt-28"
+        >
+          <header className="reveal space-y-5">
+            <div className="flex items-center gap-3">
+              <img
+                src={profile.avatar}
+                alt={profile.name}
+                width={36}
+                height={36}
+                className="h-9 w-9 rounded-full object-cover grayscale transition duration-300 hover:grayscale-0"
+              />
+              <p className="text-[15px] text-soft">{profile.name}</p>
             </div>
-            <div className="flex items-start md:justify-end">
-              <div className="flex w-full flex-wrap gap-3 md:hidden">
-                {dockItems.map((item) => (
-                  <a
-                    key={item.title}
-                    href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="flex items-center gap-2 border-2 border-ink bg-paper px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-paper"
-                  >
-                    {item.icon}
-                    {item.title}
-                  </a>
-                ))}
-              </div>
-              <div className="hidden md:block">
-                <FloatingDock
-                  items={dockItems}
-                  desktopClassName="bg-paper border border-line shadow-[0_18px_40px_rgba(0,0,0,0.12)]"
-                  mobileClassName="bg-paper"
+            <h1 className="text-balance text-[clamp(28px,8.6vw,44px)] font-semibold leading-[1.15] tracking-[-0.025em]">
+              I build <span className="text-accent">LLM systems</span> and{" "}
+              <span className="text-accent">voice AI</span>.
+            </h1>
+            <p className="text-[16px] leading-relaxed text-ink/85 sm:text-[17px]">{intro}</p>
+            <div className="-ml-2.5 flex items-center gap-1 sm:-ml-2">
+              {socials.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noreferrer" : undefined}
+                  className="flex h-11 w-11 items-center justify-center rounded-md text-soft transition-colors hover:bg-hover hover:text-ink sm:h-9 sm:w-9"
+                >
+                  <Icon size={20} stroke={1.6} />
+                </a>
+              ))}
+            </div>
+          </header>
+
+          <ul className="reveal -mt-6 list-disc space-y-2.5 pl-5 text-[15.5px] leading-relaxed marker:text-soft">
+            {story.map((line, i) => (
+              <li key={i} className="pl-1">
+                {line}
+              </li>
+            ))}
+          </ul>
+
+          <Section id="projects" title="Projects">
+            <ul className="divide-y divide-line">
+              {projects.map((p) => (
+                <li key={p.name} className="py-3 text-[15.5px] leading-relaxed">
+                  {p.href ? (
+                    <a href={p.href} target="_blank" rel="noreferrer" className="link font-medium">
+                      {p.name}
+                    </a>
+                  ) : (
+                    <span className="font-medium">{p.name}</span>
+                  )}
+                  {p.meta && (
+                    <span className="ml-2 inline-block whitespace-nowrap rounded-full border border-line px-2 py-0.5 align-[2px] font-mono text-[11px] text-soft">
+                      {p.meta}
+                    </span>
+                  )}
+                  <p className="mt-0.5 text-[15px] text-soft">{p.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section id="experience" title="Experience">
+            <ul>
+              {experience.map((e) => (
+                <li
+                  key={e.role + e.org}
+                  className="flex flex-col gap-0.5 py-2.5 text-[15.5px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                >
+                  <span>
+                    {e.role} <span className="text-soft">· {e.org}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-[13px] text-soft">{e.period}</span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section title="Kind words">
+            <figure className="border-l-2 border-accent/60 pl-5">
+              <blockquote className="text-[15.5px] leading-relaxed text-ink/85">
+                &ldquo;{quote.text}&rdquo;
+              </blockquote>
+              <figcaption className="mt-4 flex items-center gap-3 text-sm">
+                <img
+                  src={quote.avatar}
+                  alt={quote.name}
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 rounded-full object-cover"
                 />
-              </div>
-            </div>
-          </div>
+                <span>
+                  {quote.name} <span className="text-soft">· {quote.title}</span>
+                </span>
+              </figcaption>
+            </figure>
+          </Section>
+
+          <Section title="GitHub">
+            <Contributions user={profile.githubUser} />
+          </Section>
+
+          <footer id="contact" className="reveal scroll-mt-16 space-y-3 border-t border-line pt-8">
+            <p className="text-[15.5px]">
+              <a href={`mailto:${profile.email}`} className="link">
+                Email me
+              </a>{" "}
+              or grab my{" "}
+              <a href={profile.resume} className="link">
+                resume
+              </a>
+              .
+            </p>
+            <p className="text-sm text-soft">Based in {profile.location}</p>
+          </footer>
         </div>
-      </footer>
-    </main>
-  );
+      </main>
+    </>
+  )
 }
