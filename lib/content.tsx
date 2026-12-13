@@ -21,89 +21,99 @@ export const profile = {
 
 export const intro: ReactNode = (
   <>
-    Product engineer at <L href="https://8x.social">8x</L>. I build AI products and own
-    the calls that shape them: architecture, product design and when to change course.
+    Product engineer at <L href="https://8x.social">8x</L>, where I took an AI product from an
+    empty repo to live users in a few weeks. Studying CS at{" "}
+    <L href="https://seecs.nust.edu.pk">NUST</L>.
   </>
 )
 
-export const story: ReactNode[] = [
-  <>
-    Studying Computer Science at <L href="https://seecs.nust.edu.pk">SEECS, NUST</L> in
-    Islamabad.
-  </>,
-  <>
-    At CSN Lab, I helped build and test a blockchain supply-chain tracker for research
-    published in <em>Scientific Reports</em>.
-  </>,
-  <>
-    At Ashtech Digital Solutions, I built real-time voice agents end to end, including the
-    failure handling and evals that kept them up in production.
-  </>,
-  <>
-    Shipped the{" "}
-    <L href="https://clawhub.ai/muhammad-waleed381/openclaw-security-auditor">
-      OpenClaw Security Auditor
-    </L>
-    , an open-source scanner for agent setups that stays certified benign on VirusTotal.
-  </>,
-  <>
-    Built <L href="https://opendictate.vercel.app/">OpenDictate</L> to run entirely on your
-    machine with zero telemetry, and shipped it in 5 packaging formats from one CI matrix.
-    It got a mention on the Linus Tech Tips forum.
-  </>,
-  <>Finished runner-up at 3 hackathons.</>,
-  <>
-    Now at <L href="https://8x.social">8x</L>: took an AI creative product from an empty repo
-    to live users in a few weeks, and reworked how our AI interviewer paces conversations
-    and follows up.
-  </>,
+/** The index on the home page. Each hint names what's inside so the page earns the click. */
+export const pages = [
+  { href: "/projects", label: "Projects", hint: "OpenClaw, OpenDictate, Rabtah AI" },
+  { href: "/recognition", label: "Recognition", hint: "LTT forum, Scientific Reports" },
+  { href: "/work", label: "Work", hint: "8x, Ashtech, CSN Lab" },
 ]
 
-export type Project = { name: string; href?: string; description: string; meta?: string }
+export type Project = {
+  name: string
+  href?: string
+  meta?: string
+  description: string
+  stack: string
+}
 
 export const projects: Project[] = [
   {
     name: "OpenClaw Security Auditor",
     href: "https://clawhub.ai/muhammad-waleed381/openclaw-security-auditor",
-    description:
-      "Audits the local config of agent setups with shell tools, then has an LLM write the remediation report.",
     meta: "3k+ users",
+    description:
+      "Audits the local config of agent setups with shell tools, then has an LLM write the remediation report. Certified benign on VirusTotal.",
+    stack: "Python · Shell · jq · LLMs",
   },
   {
     name: "OpenDictate",
     href: "https://opendictate.vercel.app/",
-    description:
-      "Dictation in Tauri and Rust. Int8 Parakeet at ~57× realtime on CPU, with streaming captions and a custom hotword dictionary.",
     meta: "100+ downloads",
+    description:
+      "Dictation that runs entirely on your machine with zero telemetry. Int8 Parakeet at ~57× realtime on CPU, streaming captions, and 5 packaging formats from one CI matrix.",
+    stack: "Tauri · Rust · React · ONNX Runtime",
   },
   {
     name: "Rabtah AI",
     href: "https://rabtahai.com",
-    description:
-      "A voice AI agent for phone calls, with RAG built in. OpenAI Realtime, FastAPI, LiveKit, Twilio.",
+    description: "A voice AI agent for phone calls, with RAG built in.",
+    stack: "OpenAI Realtime · FastAPI · LiveKit · Twilio",
   },
 ]
 
-export const experience = [
+export const recognition: { text: ReactNode; detail?: string }[] = [
   {
-    role: "Product Engineer",
+    text: "Featured on the Linus Tech Tips forum",
+    detail: "For OpenDictate, the on-device dictation app.",
+  },
+  {
+    text: "Certified benign on VirusTotal",
+    detail: "OpenClaw passes VirusTotal and native security scans.",
+  },
+  {
+    text: (
+      <>
+        Published in <em>Scientific Reports</em>
+      </>
+    ),
+    detail: "Blockchain supply-chain research I helped build and test at CSN Lab.",
+  },
+  { text: "Runner-up at 3 hackathons" },
+]
+
+export const experience: { org: string; role: string; period: string; summary: string }[] = [
+  {
     org: "8x",
-    period: "Sep 2026 – present",
+    role: "Product Engineer",
+    period: "Sep 2026 – now",
+    summary:
+      "Took an AI creative product from an empty repo to live users in a few weeks. On our AI research product, reworked how the interviewer paces conversations and built video response capture that feeds into the final reports.",
   },
   {
-    role: "AI Engineer",
     org: "Ashtech Digital Solutions",
-    period: "Feb 2026 – Jul 2026",
+    role: "AI Engineer",
+    period: "Feb – Jul 2026",
+    summary:
+      "Built real-time voice agents end to end: speech-to-text, LLM dialogue with tool calls, retrieval and text-to-speech, plus the failure handling and evals that kept them up in production.",
   },
   {
+    org: "CSN Lab, NUST",
     role: "Blockchain Developer",
-    org: "CSN Lab, SEECS NUST",
-    period: "Jun 2025 – Sep 2025",
+    period: "Jun – Sep 2025",
+    summary:
+      "Helped build and test a supply-chain tracker on Ethereum and IPFS for research published in Scientific Reports. My simulations cut simulated delivery delays by 20%.",
   },
   {
-    role: "BS Computer Science",
     org: "SEECS, NUST",
-    period: "2023 – present",
+    role: "BS Computer Science",
+    period: "2023 – now",
+    summary: "",
   },
 ]
 
