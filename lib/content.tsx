@@ -10,7 +10,7 @@ function L({ href, children }: { href: string; children: ReactNode }) {
 
 export const profile = {
   name: "Muhammad Waleed",
-  avatar: "/me.jpg",
+  avatar: "/me-square.jpg",
   location: "Islamabad, Pakistan",
   email: "mwaleed.bscs23seecs@seecs.edu.pk",
   github: "https://github.com/Muhammad-Waleed381",
@@ -28,14 +28,20 @@ export const intro: ReactNode = (
 )
 
 /** The index on the home page. Each hint names what's inside so the page earns the click. */
-export const pages = [
+export const pages: { href: string; label: string; hint: string; thumbs?: string[] }[] = [
   { href: "/projects", label: "Projects", hint: "OpenClaw, OpenDictate, Rabtah AI" },
   { href: "/recognition", label: "Recognition", hint: "LTT forum, Scientific Reports" },
-  { href: "/work", label: "Work", hint: "8x, Ashtech, CSN Lab" },
+  {
+    href: "/work",
+    label: "Work",
+    hint: "8x, Ashtech, CSN Lab",
+    thumbs: ["/logos/8x.png", "/logos/ashtech.png", "/logos/nust.png"],
+  },
 ]
 
 export type Project = {
   name: string
+  image: string
   href?: string
   meta?: string
   description: string
@@ -45,6 +51,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "OpenClaw Security Auditor",
+    image: "/projects/openclaw.jpg",
     href: "https://clawhub.ai/muhammad-waleed381/openclaw-security-auditor",
     meta: "3k+ users",
     description:
@@ -53,6 +60,7 @@ export const projects: Project[] = [
   },
   {
     name: "OpenDictate",
+    image: "/projects/opendictate.jpg",
     href: "https://opendictate.vercel.app/",
     meta: "100+ downloads",
     description:
@@ -61,6 +69,7 @@ export const projects: Project[] = [
   },
   {
     name: "Rabtah AI",
+    image: "/projects/rabtah.jpg",
     href: "https://rabtahai.com",
     description: "A voice AI agent for phone calls, with RAG built in.",
     stack: "OpenAI Realtime · FastAPI · LiveKit · Twilio",
@@ -87,9 +96,16 @@ export const recognition: { text: ReactNode; detail?: string }[] = [
   { text: "Runner-up at 3 hackathons" },
 ]
 
-export const experience: { org: string; role: string; period: string; summary: string }[] = [
+export const experience: {
+  org: string
+  role: string
+  period: string
+  summary: string
+  logo: string
+}[] = [
   {
     org: "8x",
+    logo: "/logos/8x.png",
     role: "Product Engineer",
     period: "Sep 2026 – now",
     summary:
@@ -97,6 +113,7 @@ export const experience: { org: string; role: string; period: string; summary: s
   },
   {
     org: "Ashtech Digital Solutions",
+    logo: "/logos/ashtech.png",
     role: "AI Engineer",
     period: "Feb – Jul 2026",
     summary:
@@ -104,6 +121,7 @@ export const experience: { org: string; role: string; period: string; summary: s
   },
   {
     org: "CSN Lab, NUST",
+    logo: "/logos/nust.png",
     role: "Blockchain Developer",
     period: "Jun – Sep 2025",
     summary:
@@ -111,6 +129,7 @@ export const experience: { org: string; role: string; period: string; summary: s
   },
   {
     org: "SEECS, NUST",
+    logo: "/logos/nust.png",
     role: "BS Computer Science",
     period: "2023 – now",
     summary: "",

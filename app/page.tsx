@@ -15,15 +15,18 @@ export default function Home() {
   return (
     <PageShell>
       <header className="reveal space-y-5">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <img
             src={profile.avatar}
             alt={profile.name}
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded-full object-cover grayscale transition duration-300 hover:grayscale-0"
+            width={72}
+            height={72}
+            className="h-[72px] w-[72px] rounded-2xl object-cover ring-1 ring-line"
           />
-          <p className="text-[15px] text-soft">{profile.name}</p>
+          <div>
+            <p className="text-[17px] font-medium">{profile.name}</p>
+            <p className="text-[14px] text-soft">{profile.location}</p>
+          </div>
         </div>
         <h1 className="text-balance text-[clamp(28px,8.6vw,44px)] font-semibold leading-[1.15] tracking-[-0.025em]">
           I build <span className="text-accent">LLM systems</span> and{" "}
@@ -58,8 +61,24 @@ export default function Home() {
                   <span className="font-medium">{p.label}</span>
                   <span className="text-[14px] text-soft">{p.hint}</span>
                 </span>
-                <span className="text-soft transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink">
-                  →
+                <span className="flex shrink-0 items-center gap-3">
+                  {p.thumbs && (
+                    <span className="flex -space-x-2">
+                      {p.thumbs.map((src) => (
+                        <img
+                          key={src}
+                          src={src}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="h-7 w-7 rounded-md bg-white object-contain p-[3px] ring-2 ring-paper"
+                        />
+                      ))}
+                    </span>
+                  )}
+                  <span className="text-soft transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink">
+                    →
+                  </span>
                 </span>
               </Link>
             </li>
