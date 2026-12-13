@@ -33,6 +33,9 @@ export function AsciiBackground() {
     addEventListener("scroll", mark, { passive: true, capture: true })
     const ro = new ResizeObserver(mark)
     ro.observe(document.body)
+    // Client-side page changes swap the text without a resize or scroll.
+    const mo = new MutationObserver(mark)
+    mo.observe(document.body, { childList: true, subtree: true })
     document.fonts?.addEventListener?.("loadingdone", mark)
 
     import("asciify-engine/kit").then(({ background, drift }) => {
@@ -55,6 +58,7 @@ export function AsciiBackground() {
       handle?.destroy()
       removeEventListener("scroll", mark, { capture: true })
       ro.disconnect()
+      mo.disconnect()
       document.fonts?.removeEventListener?.("loadingdone", mark)
     }
   }, [])
