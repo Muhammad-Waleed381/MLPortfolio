@@ -29,7 +29,7 @@ export const intro: ReactNode = (
 
 /** The index on the home page. Each hint names what's inside so the page earns the click. */
 export const pages: { href: string; label: string; hint: string; thumbs?: string[] }[] = [
-  { href: "/projects", label: "Projects", hint: "OpenClaw, OpenDictate, Rabtah AI" },
+  { href: "/projects", label: "Projects", hint: "OpenDictate, OpenClaw, Rabtah AI" },
   { href: "/recognition", label: "Recognition", hint: "LTT forum, Scientific Reports" },
   {
     href: "/work",
@@ -50,15 +50,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "OpenClaw Security Auditor",
-    image: "/projects/openclaw.jpg",
-    href: "https://clawhub.ai/muhammad-waleed381/openclaw-security-auditor",
-    meta: "3k+ users",
-    description:
-      "Audits the local config of agent setups with shell tools, then has an LLM write the remediation report. Certified benign on VirusTotal.",
-    stack: "Python · Shell · jq · LLMs",
-  },
-  {
     name: "OpenDictate",
     image: "/projects/opendictate.jpg",
     href: "https://opendictate.dev",
@@ -66,6 +57,15 @@ export const projects: Project[] = [
     description:
       "Offline dictation for Linux, macOS and Windows. Parakeet and Whisper run on your own machine, ~57× realtime on CPU, with no account or telemetry.",
     stack: "Tauri · Rust · React · ONNX Runtime",
+  },
+  {
+    name: "OpenClaw Security Auditor",
+    image: "/projects/openclaw.jpg",
+    href: "https://clawhub.ai/muhammad-waleed381/openclaw-security-auditor",
+    meta: "3k+ users",
+    description:
+      "Audits the local config of agent setups with shell tools, then has an LLM write the remediation report. Certified benign on VirusTotal.",
+    stack: "Python · Shell · jq · LLMs",
   },
   {
     name: "Rabtah AI",
