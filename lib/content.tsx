@@ -61,10 +61,10 @@ export const projects: Project[] = [
   {
     name: "OpenDictate",
     image: "/projects/opendictate.jpg",
-    href: "https://opendictate.vercel.app/",
+    href: "https://opendictate.dev",
     meta: "100+ downloads",
     description:
-      "Dictation that runs entirely on your machine with zero telemetry. Int8 Parakeet at ~57× realtime on CPU, streaming captions, and 5 packaging formats from one CI matrix.",
+      "Offline dictation for Linux, macOS and Windows. Parakeet and Whisper run on your own machine, ~57× realtime on CPU, with no account or telemetry.",
     stack: "Tauri · Rust · React · ONNX Runtime",
   },
   {
